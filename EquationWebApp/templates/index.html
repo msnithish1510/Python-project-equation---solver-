@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Advanced Equation Solver</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>✨EQUATION SOLVER✨</h1>
+
+    <form method="POST">
+
+        <select name="operation" id="operation" onchange="showExample()" required>
+            <option value="">Select Operation</option>
+            <option value="linear">Linear Equation</option>
+            <option value="quadratic">Quadratic Equation</option>
+            <option value="expand">Expand Expression</option>
+            <option value="simplify">Simplify Expression</option>
+        </select>
+
+        <input type="text"
+               name="expression"
+               id="expression"
+               placeholder="Expression will appear here..."
+               value="{{ expression }}"
+               required>
+
+        <button type="submit">🚀 Solve</button>
+        <button type="button" onclick="clearInput()">🗑 Clear</button>
+
+    </form>
+
+    {% if result %}
+    <div class="result">
+        Result: {{ result }}
+    </div>
+    {% endif %}
+
+</div>
+
+<script>
+function showExample() {
+    let operation = document.getElementById("operation").value;
+    let inputBox = document.getElementById("expression");
+
+    if (operation === "linear") {
+        inputBox.value = "2*x + 3 = 7";
+    }
+    else if (operation === "quadratic") {
+        inputBox.value = "x**2 - 5*x + 6 = 0";
+    }
+    else if (operation === "expand") {
+        inputBox.value = "(2*x + 3)*(x - 1)";
+    }
+    else if (operation === "simplify") {
+        inputBox.value = "2*x + 3*x - 4";
+    }
+}
+
+function clearInput() {
+    document.getElementById("expression").value = "";
+}
+</script>
+
+</body>
+</html>
